@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OeirasGo - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --bg-card: #ffffff;
+      --text: #111827;
+      --primary: #004a8d;
+      --accent: #ffcc00;
+      --border-radius: 12px;
+    }
+
+    body.dark {
+      --bg: #020617;
+      --bg-card: #020617;
+      --text: #e5e7eb;
+      --primary: #38bdf8;
+      --accent: #facc15;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .topbar {
+      background: linear-gradient(to right, #001f3f, var(--primary));
+      color: white;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      justify-content:=center;
+      flex: 1;
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease-in-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    #theme-toggle {
+      border: none;
+      cursor: pointer;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .lang-switch span,
+    .lang-switch a {
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .lang-switch .active-lang {
+      background: rgba(255,255,255,0.18);
+      font-weight: 600;
+    }
+
+    .lang-switch a {
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    @media (max-width: 780px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 4px;
+      }
+    }
+
+    main {
+      padding: 1.5rem 0 3rem;
+    }
+
+    /* HERO */
+    .hero {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      margin-bottom: 2rem;
+    }
+
+    .hero img {
+      height: 260px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .hero-text {
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-card);
+    }
+
+    .hero-text h1 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-text p {
+      font-size: 0.95rem;
+    }
+
+    /* SERVICES */
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.7rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      color: #6b7280;
+    }
+
+    body.dark .section-subtitle {
+      color: #9ca3af;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+    }
+
+    .service-card img {
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .service-content {
+      padding: 0.85rem 0.9rem 1rem;
+    }
+
+    .service-content h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+    }
+
+    .service-content p {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* ABOUT / VISIT */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1.4fr 1.2fr;
+      gap: 1.75rem;
+      margin-bottom: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .text-block h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.7rem;
+      color: var(--primary);
+    }
+
+    .text-block p {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .visit-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 1.3rem 1.3rem 1.4rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.16);
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 880px) {
+      .visit-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .visit-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .visit-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* QUICK CONTACTS */
+    .mini-contacts {
+      background: var(--bg-card);
+      padding: 1rem 1.2rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      font-size: 0.9rem;
+    }
+
+    .mini-contacts ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .mini-contacts li + li {
+      margin-top: 0.3rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #020617;
+      color: #9ca3af;
+      padding: 1rem 0;
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="container header-inner">
+      <a href="index-en.html" class="logo">OeirasGo</a>
+
+      <nav class="nav-links">
+        <a href="mapa-en.html" target="_blank">Map</a>
+        <a href="servicos-en.html" target="_blank">Services</a>
+        <a href="contactos-en.html" target="_blank">Contacts</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle">🌙</button>
+        <div class="lang-switch">
+          <a href="index.html">PT</a>
+          <span class="active-lang">EN</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <img src="imagens/oeiras-paisagem.jpg" alt="View of Oeiras">
+      <div class="hero-text">
+        <h1>Welcome to Oeiras</h1>
+        <p>Discover the services, spaces and opportunities that make Oeiras one of the most dynamic municipalities in Portugal.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2 class="section-title">Services in Oeiras</h2>
+      <p class="section-subtitle">Explore the main areas of support for residents, businesses and visitors.</p>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <img src="imagens/administracao.jpg" alt="Administration Services">
+          <div class="service-content">
+            <h3>Administration</h3>
+            <p>Municipal services, parish councils and citizen support.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="imagens/educativo.jpg" alt="Education Services">
+          <div class="service-content">
+            <h3>Education</h3>
+            <p>Schools, higher education, study centres and educational projects.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="imagens/saude.jpg" alt="Health Services">
+          <div class="service-content">
+            <h3>Health</h3>
+            <p>Health centres, hospitals, clinics, pharmacies and social support.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="imagens/seguranca.jpg" alt="Security Services">
+          <div class="service-content">
+            <h3>Security</h3>
+            <p>Police, fire brigades, civil protection and emergency services.</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img src="imagens/informacoes.jpg" alt="Information">
+          <div class="service-content">
+            <h3>Information</h3>
+            <p>Public transport, mobility, cultural events, tourism and more.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT OEIRAS -->
+    <section>
+      <div class="two-column">
+        <div class="text-block">
+          <h2>About Oeiras</h2>
+          <p>Oeiras is a modern and innovative municipality in the Lisbon metropolitan area, with a strong connection to the sea, science and technology.</p>
+          <p>Known for its quality of life, business hubs, cultural offer and educational opportunities, Oeiras is a privileged place to live, study, work and visit.</p>
+        </div>
+        <div>
+          <img src="imagens/sobre-oeiras.jpg" alt="About Oeiras">
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT US -->
+    <section>
+      <div class="visit-card">
+        <div>
+          <h2>Visit Us</h2>
+          <p>Explore the waterfront, green parks, historical heritage and cultural spaces that make Oeiras a unique municipality.</p>
+          <p>Plan your visit and enjoy the best of Oeiras with family, friends or in a professional context.</p>
+        </div>
+        <div>
+          <img src="imagens/visita-oeiras.jpg" alt="Visit Oeiras">
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK CONTACTS -->
+    <section>
+      <h2 class="section-title">Quick contacts</h2>
+      <div class="mini-contacts">
+        <p>Main useful contacts in the municipality of Oeiras:</p>
+        <ul>
+          <li><strong>Municipal Council:</strong> +351 21 440 8000</li>
+          <li><strong>General email:</strong> municipe@cm-oeiras.pt</li>
+          <li><strong>Emergency:</strong> 112</li>
+          <li><strong>Police (PSP):</strong> +351 21 XXX XXXX</li>
+          <li><strong>Fire brigade:</strong> +351 21 XXX XXXX</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> OeirasGo – Information about the municipality of Oeiras.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        btn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+      });
+    }
+  </script>
+</body>
+</html>
+
